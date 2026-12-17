@@ -25,6 +25,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import yfinance as yf
@@ -46,20 +47,33 @@ def log(msg):
         f.write(line + "\n")
 
 
-def run(script, *args):
-    """Run one post script, saving its image into today's folder."""
-    result = subprocess.run([sys.executable, str(HERE / script), *args],
-                            cwd=OUT, capture_output=True, text=True)
-    if result.returncode == 0:
-        log(f"OK    {script} {' '.join(args)}".rstrip())
-    else:
-        log(f"FAIL  {script}: {result.stderr.strip().splitlines()[-1:]}")
+def run(script, *args, tries=3):
+    """
+    Run one post script, saving its image into today's folder.
+    Yahoo Finance sometimes refuses a download (more often from cloud computers),
+    so a failed try waits 30 seconds and tries again, up to 3 times.
+    """
+    for attempt in range(1, tries + 1):
+        result = subprocess.run([sys.executable, str(HERE / script), *args],
+                                cwd=OUT, capture_output=True, text=True)
+        if result.returncode == 0:
+            log(f"OK    {script} {' '.join(args)}".rstrip()
+                + (f" (try {attempt})" if attempt > 1 else ""))
+            return True
+        if attempt < tries:
+            time.sleep(30)
+    log(f"FAIL  {script}: {result.stderr.strip().splitlines()[-1:]}")
+    return False
 
 
 def market_was_open_today():
     """True if SPY has a price for today, i.e. the market traded."""
-    last = yf.download("SPY", period="5d", progress=False).index[-1].date()
-    return last == TODAY
+    for _ in range(3):
+        data = yf.download("SPY", period="5d", progress=False)
+        if not data.empty:
+            return data.index[-1].date() == TODAY
+        time.sleep(30)
+    return TODAY.weekday() < 5     # couldn't check: assume a normal weekday is open
 
 
 def next_brand():

@@ -1,13 +1,21 @@
 # Runs the autopilot (daily.py) on GitHub's free cloud computers, so posts
 # go out even when your laptop is closed or off.
 #
-# Right now it only runs when you press "Run workflow" (Actions tab), with
-# "Test only" ticked by default: it makes the post and checks the token, but
-# does not publish. Once a test passes, the schedule below gets switched on.
+# Schedule (GitHub uses UTC time, and may start a few minutes late):
+#   17:07 UTC = 12:07pm New York in winter -> midday post ($1,000 Became)
+#   21:37 UTC =  4:37pm New York in winter -> evening post (Biggest Moves / weekend posts)
+# When clocks change in March, these run an hour later in New York time
+# (1:07pm and 5:37pm); change 17 -> 16 and 21 -> 20 to keep the old times.
+#
+# You can also press "Run workflow" (Actions tab) any time. "Test only" is ticked
+# by default there: it makes the post and checks the token, but doesn't publish.
 
 name: Post to Instagram
 
 on:
+  schedule:
+    - cron: "7 17 * * *"
+    - cron: "37 21 * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -30,7 +38,7 @@ concurrency:
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
       TZ: America/New_York                       # so "today" is your day, not London's
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
@@ -65,7 +73,7 @@ jobs:
         run: |
           git config user.name "stocksyouknow-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python daily.py --slot "${{ inputs.slot || 'midday' }}"
+          python daily.py --slot "${{ github.event.schedule == '37 21 * * *' && 'evening' || inputs.slot || 'midday' }}"
           tail -n 5 posts/log.txt
 
       - name: Keep the test images (Actions > this run > Artifacts)
