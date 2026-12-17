@@ -49,6 +49,18 @@ jobs:
       - name: Check the Instagram token
         run: python post_instagram.py --check
 
+      - name: Check the stock data source (Yahoo Finance)
+        if: inputs.test
+        continue-on-error: true
+        run: |
+          python - <<'EOF'
+          import logging, yfinance as yf
+          logging.basicConfig(level=logging.WARNING)
+          yf.enable_debug_mode()
+          df = yf.download("WMT", period="5d", progress=False)
+          print("rows received:", len(df))
+          EOF
+
       - name: Make the post (and publish it unless this is a test)
         run: |
           git config user.name "stocksyouknow-bot"
