@@ -1,0 +1,15 @@
+# Secrets: access tokens live in .env and must NEVER be uploaded
+.env
+*.env
+
+# Python clutter
+__pycache__/
+*.pyc
+
+# Local-only files
+posts/log.txt
+share/
+
+# Early test images in the main folder (real posts live in posts/)
+/*.png
+!/logo.png
