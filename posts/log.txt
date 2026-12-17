@@ -20,3 +20,6 @@
 2026-12-17 12:30  OK    thousand.py MSFT
 2026-12-17 12:30  Done (midday). Posts are in posts/2026-12-17
 2026-12-17 12:30  POSTED thousand_MSFT_2026-12-17.png
+2026-12-17 17:10  OK    movers.py
+2026-12-17 17:10  Done (evening). Posts are in posts/2026-12-17
+2026-12-17 17:10  POSTED movers_2026-12-17.png

@@ -2,3 +2,4 @@ posts/starter/thousand_NVDA_2026-12-16.png
 posts/starter/thousand_AAPL_2026-12-16.png
 posts/starter/thousand_COST_2026-12-16.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-17/thousand_MSFT_2026-12-17.png
+/home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-17/movers_2026-12-17.png
