@@ -11,7 +11,8 @@ Run:
   python post_instagram.py posts/starter/thousand_NVDA_2026-12-16.png
   python post_instagram.py <image> --dry-run            -> do everything except publish
 
-The token is read from .env (never uploaded). Two token types work:
+The token is read from .env on your PC (never uploaded), or in the cloud from the
+IG_ACCESS_TOKEN secret in GitHub (Settings > Secrets and variables > Actions). Two token types work:
   - "Unified login" system-user token (starts with EAA): never expires. Talks to
     graph.facebook.com and needs IG_USER_ID in brand.py.
   - Instagram-login token (starts with IG): lasts 60 days, refreshed automatically.
@@ -31,17 +32,29 @@ import brand as b
 HERE = Path(__file__).resolve().parent
 ENV_FILE = HERE / ".env"
 POSTED_LOG = HERE / "posts" / "posted.txt"     # images already posted (stops double posts)
-GIT = r"C:\Program Files\Git\cmd\git.exe"
+# On your Windows PC git lives here; in the cloud (GitHub Actions) it's just "git".
+GIT = r"C:\Program Files\Git\cmd\git.exe" if os.name == "nt" else "git"
 
 
 # ---- .env helpers ----------------------------------------------------------
 def load_env():
+    """Settings from .env on your PC, or from GitHub's Secrets box in the cloud."""
     env = {}
-    for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
-        if "=" in line and not line.lstrip().startswith("#"):
-            key, value = line.split("=", 1)
-            env[key.strip()] = value.strip()
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                key, value = line.split("=", 1)
+                env[key.strip()] = value.strip()
+    for key in ("IG_ACCESS_TOKEN", "AUTO_POST"):
+        if os.environ.get(key):
+            env[key] = os.environ[key]
     return env
+
+
+def short(path):
+    """posts/... path, so the posted list works on any computer (and shows no folder names)."""
+    p = str(path).replace("\\", "/")
+    return p.split("stocks-you-know/", 1)[-1] if "stocks-you-know/" in p else p
 
 
 def save_env_value(key, value):
@@ -148,7 +161,7 @@ def publish(image_path, dry_run=False):
     caption = caption_file.read_text(encoding="utf-8") if caption_file.exists() else ""
 
     posted = POSTED_LOG.read_text(encoding="utf-8").splitlines() if POSTED_LOG.exists() else []
-    if str(image) in posted:
+    if short(image) in [short(p) for p in posted]:
         print(f"Already posted, skipping: {image.name}")
         return
 
@@ -178,7 +191,7 @@ def publish(image_path, dry_run=False):
     media_id = api("POST", f"{user_id}/media_publish", creation_id=container)["id"]
     POSTED_LOG.parent.mkdir(exist_ok=True)
     with POSTED_LOG.open("a", encoding="utf-8") as f:
-        f.write(str(image) + "\n")
+        f.write(short(image) + "\n")
     print(f"Posted {image.name} to Instagram (media id {media_id})")
 
 

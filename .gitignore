@@ -7,8 +7,9 @@ __pycache__/
 *.pyc
 
 # Local-only files
-posts/log.txt
-posts/posted.txt
+posts/test/
+IDEAS.md
+index.html
 share/
 
 # Early test images in the main folder (real posts live in posts/)

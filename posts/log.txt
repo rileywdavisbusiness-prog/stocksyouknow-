@@ -1,0 +1,15 @@
+2026-12-15 19:47  OK    movers.py
+2026-12-15 19:47  OK    thousand.py
+2026-12-15 23:37  OK    movers.py
+2026-12-15 23:37  OK    thousand.py
+2026-12-15 23:37  Done. Posts are in posts/2026-12-15
+2026-12-15 23:37  OK    movers.py
+2026-12-15 23:37  OK    thousand.py
+2026-12-15 23:37  Done. Posts are in posts/2026-12-15
+2026-12-16 19:55  OK    movers.py
+2026-12-16 19:55  OK    thousand.py
+2026-12-16 19:55  Done. Posts are in posts/2026-12-16
+2026-12-17 01:26  OK    thousand.py SPOT
+2026-12-17 01:26  Done (midday). Posts are in posts/test/2026-12-17
+2026-12-17 01:26  OK    movers.py
+2026-12-17 01:26  Done (evening). Posts are in posts/test/2026-12-17

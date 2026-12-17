@@ -1,0 +1,70 @@
+# Runs the autopilot (daily.py) on GitHub's free cloud computers, so posts
+# go out even when your laptop is closed or off.
+#
+# Right now it only runs when you press "Run workflow" (Actions tab), with
+# "Test only" ticked by default: it makes the post and checks the token, but
+# does not publish. Once a test passes, the schedule below gets switched on.
+
+name: Post to Instagram
+
+on:
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Which post: midday ($1,000 Became) or evening (Biggest Moves)"
+        type: choice
+        options: [midday, evening]
+        default: midday
+      test:
+        description: "Test only: make the post and check the token, but don't publish"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write          # lets it upload post images and the post log to this repo
+
+concurrency:
+  group: posting           # never run two posting jobs at once
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/New_York                       # so "today" is your day, not London's
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      AUTO_POST: ${{ inputs.test && '0' || '1' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Check the Instagram token
+        run: python post_instagram.py --check
+
+      - name: Make the post (and publish it unless this is a test)
+        run: |
+          git config user.name "stocksyouknow-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python daily.py --slot "${{ inputs.slot || 'midday' }}"
+          tail -n 5 posts/log.txt
+
+      - name: Keep the test images (Actions > this run > Artifacts)
+        if: inputs.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-posts
+          path: posts/*/*.png
+
+      - name: Save the post log
+        if: always()
+        run: |
+          git add posts/log.txt posts/posted.txt
+          git diff --cached --quiet || (git commit -q -m "Update post log" && git pull -q --rebase && git push -q)
