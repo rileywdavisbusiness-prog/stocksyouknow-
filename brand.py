@@ -9,6 +9,9 @@ PAGE_NAME = "Stocks You Know"
 HANDLE = "@stocksyouknow"
 DISCLAIMER = "Not financial advice"
 
+# Instagram account ID number (not secret). Needed for "Unified login" tokens.
+IG_USER_ID = "17841418776078330"
+
 # ---- Colors ----------------------------------------------------------------
 BG = "#0f1115"      # background
 FG = "#f2f2f2"      # main text

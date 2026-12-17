@@ -65,3 +65,15 @@ if __name__ == "__main__":
     if TODAY.weekday() == 2 or force:   # Wednesday (or a forced test run)
         run("thousand.py")
     log(f"Done. Posts are in {OUT}")
+
+    # Auto-post to Instagram if it's switched on in .env (AUTO_POST=1)
+    env_file = HERE / ".env"
+    auto = env_file.exists() and "AUTO_POST=1" in env_file.read_text(encoding="utf-8")
+    if auto and not force:
+        for image in sorted(OUT.glob("*.png")):
+            result = subprocess.run([sys.executable, str(HERE / "post_instagram.py"), str(image)],
+                                    cwd=HERE, capture_output=True, text=True)
+            if result.returncode == 0:
+                log(f"POSTED {image.name}")
+            else:
+                log(f"POST FAILED {image.name}: {result.stderr.strip().splitlines()[-1:]}")
