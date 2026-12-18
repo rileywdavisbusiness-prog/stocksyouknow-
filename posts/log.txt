@@ -26,3 +26,6 @@
 2026-12-18 12:33  OK    thousand.py META
 2026-12-18 12:33  Done (midday). Posts are in posts/2026-12-18
 2026-12-18 12:33  POSTED thousand_META_2026-12-18.png
+2026-12-18 17:08  OK    movers.py
+2026-12-18 17:08  Done (evening). Posts are in posts/2026-12-18
+2026-12-18 17:08  POSTED movers_2026-12-18.png
