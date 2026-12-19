@@ -5,3 +5,4 @@ posts/starter/thousand_COST_2026-12-16.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-17/movers_2026-12-17.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-18/thousand_META_2026-12-18.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-18/movers_2026-12-18.png
+/home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-19/thousand_DECK_2026-12-18.png
