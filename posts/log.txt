@@ -45,3 +45,6 @@
 2026-12-21 12:39  OK    thousand.py XYZ (try 2)
 2026-12-21 12:39  Done (midday). Posts are in posts/2026-12-21
 2026-12-21 12:39  POSTED thousand_XYZ_2026-12-21.png
+2026-12-21 17:17  OK    movers.py
+2026-12-21 17:17  Done (evening). Posts are in posts/2026-12-21
+2026-12-21 17:17  POSTED movers_2026-12-21.png
