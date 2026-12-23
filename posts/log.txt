@@ -57,3 +57,6 @@
 2026-12-23 12:42  OK    thousand.py DASH
 2026-12-23 12:42  Done (midday). Posts are in posts/2026-12-23
 2026-12-23 12:43  POSTED thousand_DASH_2026-12-23.png
+2026-12-23 17:15  OK    movers.py
+2026-12-23 17:15  Done (evening). Posts are in posts/2026-12-23
+2026-12-23 17:16  POSTED movers_2026-12-23.png
