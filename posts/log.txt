@@ -66,3 +66,6 @@
 2026-12-24 17:14  OK    movers.py
 2026-12-24 17:14  Done (evening). Posts are in posts/2026-12-24
 2026-12-24 17:14  POSTED movers_2026-12-24.png
+2026-12-25 12:35  OK    thousand.py DIS
+2026-12-25 12:35  Done (midday). Posts are in posts/2026-12-25
+2026-12-25 12:35  POSTED thousand_DIS_2026-12-24.png
