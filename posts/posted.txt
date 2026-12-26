@@ -18,3 +18,4 @@ posts/starter/thousand_COST_2026-12-16.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-24/thousand_EBAY_2026-12-24.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-24/movers_2026-12-24.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-25/thousand_DIS_2026-12-24.png
+/home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-26/thousand_CRSR_2026-12-24.png
