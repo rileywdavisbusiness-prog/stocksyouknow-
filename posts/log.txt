@@ -74,3 +74,6 @@
 2026-12-26 12:28  OK    thousand.py CRSR
 2026-12-26 12:28  Done (midday). Posts are in posts/2026-12-26
 2026-12-26 12:29  POSTED thousand_CRSR_2026-12-24.png
+2026-12-26 17:07  OK    thousand.py AMZN
+2026-12-26 17:07  Done (evening). Posts are in posts/2026-12-26
+2026-12-26 17:08  POSTED thousand_AMZN_2026-12-24.png
