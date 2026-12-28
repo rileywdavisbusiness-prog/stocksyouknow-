@@ -87,3 +87,6 @@
 2026-12-28 12:44  OK    thousand.py TTWO
 2026-12-28 12:44  Done (midday). Posts are in posts/2026-12-28
 2026-12-28 12:44  POSTED thousand_TTWO_2026-12-28.png
+2026-12-28 17:15  OK    movers.py
+2026-12-28 17:15  Done (evening). Posts are in posts/2026-12-28
+2026-12-28 17:15  POSTED movers_2026-12-28.png
