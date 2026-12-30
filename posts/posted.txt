@@ -27,3 +27,4 @@ posts/starter/thousand_COST_2026-12-16.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-29/thousand_SONY_2026-12-29.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-29/movers_2026-12-29.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-30/thousand_LULU_2026-12-30.png
+/home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-30/movers_2026-12-30.png
