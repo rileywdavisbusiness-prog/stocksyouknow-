@@ -102,3 +102,6 @@
 2026-12-30 17:17  OK    movers.py
 2026-12-30 17:17  Done (evening). Posts are in posts/2026-12-30
 2026-12-30 17:17  POSTED movers_2026-12-30.png
+2026-12-31 12:42  OK    thousand.py NTDOY
+2026-12-31 12:42  Done (midday). Posts are in posts/2026-12-31
+2026-12-31 12:42  POSTED thousand_NTDOY_2026-12-31.png
