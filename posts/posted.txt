@@ -30,3 +30,4 @@ posts/starter/thousand_COST_2026-12-16.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-30/movers_2026-12-30.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-31/thousand_NTDOY_2026-12-31.png
 /home/runner/work/stocksyouknow-/stocksyouknow-/posts/2026-12-31/movers_2026-12-31.png
+/home/runner/work/stocksyouknow-/stocksyouknow-/posts/2027-01-01/thousand_PEP_2026-12-31.png
